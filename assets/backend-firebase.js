@@ -50,7 +50,7 @@ export async function start(cfg, api, entry) {
     if (f1) { f1 = false; pubReady(); } else changed();
   });
   listen('pub', doc(db, 'config', 'added'), d => {
-    const v = d.exists() ? d.data() : { items: [] }; if (d.exists()) mark('config/added', v); S().added = v.items || [];
+    const v = d.exists() ? d.data() : { items: [] }; if (d.exists()) mark('config/added', v); S().added = v.items || []; S().cats = v.cats || null;
     if (f2) { f2 = false; pubReady(); } else changed();
   });
   listen('pub', collection(db, 'menu'), qs => {
@@ -152,7 +152,7 @@ export async function start(cfg, api, entry) {
     Object.entries(s.customers || {}).forEach(([id, c]) => { const { phone, ...pub } = c; write('customers/' + id, pub); if (phone) write('crm/' + id, { phone, name: c.name || '' }); });
     if (role === 'admin') {
       write('config/settings', s.settings);
-      write('config/added', { items: s.added || [] });
+      write('config/added', { items: s.added || [], cats: s.cats || null });
       Object.entries(s.menu).forEach(([id, m]) => write('menu/' + id, m));
       Object.entries(s.tables || {}).forEach(([n, k]) => write('tables/' + n, { key: k }));
       for (const p of [...synced.keys()]) {
@@ -165,7 +165,7 @@ export async function start(cfg, api, entry) {
       if (role === 'manager') { const was = synced.has('config/settings') ? JSON.parse(synced.get('config/settings')) : null; if (was) { const ops = {}; ['delivery', 'pickup', 'tables', 'extra'].forEach(k => { if (was[k] !== s.settings[k]) ops[k] = s.settings[k]; }); if (Object.keys(ops).length) { synced.set('config/settings', J(Object.assign({}, was, ops))); setDoc(doc(db, 'config', 'settings'), ops, { merge: true }).catch(warn); } } }
       // менеджер ведёт меню: цены, описания, фото, новые блюда, стоп-лист
       if (role === 'manager') {
-        write('config/added', { items: s.added || [] });
+        write('config/added', { items: s.added || [], cats: s.cats || null });
         Object.entries(s.menu).forEach(([id, m]) => write('menu/' + id, m));
         // удаление сотрудников (правила не дадут тронуть администратора)
         for (const p of [...synced.keys()]) { const [c, id] = p.split('/'); if (c === 'staff' && !(s.staff || []).some(x => x.id === id)) { synced.delete(p); deleteDoc(doc(db, 'staff', id)).catch(warn); } }
