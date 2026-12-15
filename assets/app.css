@@ -1090,3 +1090,13 @@ html{background:#0E0D0B}
 .bkt:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .bkth{margin:2px 0 0;font-size:12px;color:var(--mute)}
 @media(max-width:520px){.bktr{grid-template-columns:repeat(3,1fr)}}
+
+/* мои брони и статус */
+.mybk{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);max-width:520px}
+.mybk h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.mybkr{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mybkr:first-of-type{border-top:0}
+.bkst{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;font-size:12px;background:rgba(230,205,153,.12);color:var(--gold2)}
+.bkst-ok{background:rgba(110,190,120,.16);color:#9fd9a6}
+.bkst-no{background:rgba(220,90,80,.16);color:#f0a59d}
+.bknos{display:block;margin-top:4px;color:#f0a59d;font-size:12px}
