@@ -1122,3 +1122,4 @@ html{background:#0E0D0B}
 .lbar{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:12px 0 8px}.lbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .rcard .lgot,.earn .lgot{color:var(--ok);font-weight:600}.earn .lbar{height:6px;margin:7px 0 5px}.tierrow.t3{grid-template-columns:1.4fr 1fr auto}
 @media(max-width:760px){.tiers{grid-template-columns:1fr 1fr}.tier b{font-size:30px}}
+.boxn{color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:6px}
