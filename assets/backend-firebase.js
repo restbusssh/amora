@@ -58,9 +58,8 @@ export async function start(cfg, api, entry) {
     qs.docChanges().forEach(ch => { const id = ch.doc.id; if (ch.type === 'removed') { delete m[id]; synced.delete('menu/' + id); } else { m[id] = ch.doc.data(); mark('menu/' + id, m[id]); } });
     if (f3) { f3 = false; pubReady(); } else changed();
   });
-  // рейтинг гостей: топ текущего и прошлого месяца
   const applyCustomers = qs => { const c = S().customers = S().customers || {}; qs.forEach(d => { const prev = c[d.id] || {}; c[d.id] = Object.assign({}, d.data(), prev.phone ? { phone: prev.phone } : {}); mark('customers/' + d.id, d.data()); }); changed(); };
-  [ym(), prevYm()].forEach(m => listen('pub', query(collection(db, 'customers'), orderBy(new FieldPath('pts', m), 'desc'), limit(50)), applyCustomers));
+  // суммы гостей на сайт списком не отдаём: гость получает только свою по номеру (fetchCustomer)
 
   /* ---------- гость ---------- */
   const watched = new Set();

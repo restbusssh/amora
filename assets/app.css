@@ -1117,3 +1117,8 @@ html{background:#0E0D0B}
 @media(max-width:520px){#bktbl{padding:10px 4px}}
 .pxx{stroke:var(--bad);stroke-width:4;stroke-linecap:round}.pls{fill:var(--warn);font-size:16px;font-weight:600;text-anchor:middle}
 .pn2{font-size:19px;font-weight:700;text-anchor:middle;fill:var(--ink);stroke:#26221c;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+/* скидка за сумму заказов */
+.lkh{color:var(--mute);font-size:13.5px;margin-top:6px}.lm{color:var(--mute);font-size:13px}.lsum{font-family:var(--serif);font-size:46px;line-height:1.1;color:var(--gold2)}.rcard p{color:var(--mute);font-size:13.5px}.rcard p b,.earn b{color:var(--ink)}
+.lbar{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:12px 0 8px}.lbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.rcard .lgot,.earn .lgot{color:var(--ok);font-weight:600}.earn .lbar{height:6px;margin:7px 0 5px}.tierrow.t3{grid-template-columns:1.4fr 1fr auto}
+@media(max-width:760px){.tiers{grid-template-columns:1fr 1fr}.tier b{font-size:30px}}
