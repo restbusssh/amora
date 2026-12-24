@@ -1137,42 +1137,42 @@ let pcT=null;function phoneChanged(){clearTimeout(pcT);pcT=setTimeout(async()=>{
 function stLabelRu(o){const s=L.lang;L.lang='ru';const r=stLabel(o);L.lang=s;return r}
 function tgMsg(to,html,kb,out){S.tg=S.tg||[];S.tg.push({to,html,kb:kb||null,out:!!out,ts:now()});if(S.tg.length>80)S.tg=S.tg.slice(-80)}
 /* ---- выбор стола в брони: схема как на кассе (№1–12, B13–B18); занятость — с сервера (/tables) ---- */
-/* План зала сверху по чертежу ресторана. x,y — центр стола; hit — зона нажатия [x,y,w,h]; s — мест. Поле 400×750. */
+/* План зала сверху по чертежу ресторана. x,y — центр стола; hit — зона нажатия [x,y,w,h]; s — мест. Поле 480×716. */
 const PLAN=[
   ...[[1,212],[2,300],[3,388]].map(([n,y])=>({n,k:'booth',x:84,y,s:5,hit:[14,y-42,116,84]})),
   ...[[4,127],[5,249],[6,371]].map(([n,y])=>({n,k:'sqL',x:189,y,s:3,hit:[142,y-50,67,100]})),
   ...[[7,127],[8,249],[9,371]].map(([n,y])=>({n,k:'sqR',x:235,y,s:2,hit:[211,y-50,64,100]})),
   ...[[10,100],[11,240],[12,380]].map(([n,y])=>({n,k:'sofa',x:324,y,s:6,hit:[276,y-54,104,108]})),
-  {n:13,k:'sofa',x:242,y:602,s:6,hit:[192,540,100,124]},
-  ...[[14,58,544],[15,58,660],[16,142,544],[17,142,660]].map(([n,x,y])=>({n,k:'yard',x,y,s:4,hit:[x-41,y-42,82,84]})),
-  {n:18,k:'six',x:351,y:556,s:6,hit:[308,498,86,116]}];
+  {n:13,k:'sofa',x:324,y:589,s:6,hit:[272,528,106,122]},
+  ...[[14,72,534],[15,72,644],[16,184,534],[17,184,644]].map(([n,x,y])=>({n,k:'yard',x,y,s:4,hit:[x-46,y-46,92,92]})),
+  {n:18,k:'six',x:438,y:556,s:6,hit:[402,498,74,116]}];
 const PLANM=Object.fromEntries(PLAN.map(p=>[p.n,p]));
 function tblName(n){return (+n>=13?'B ':'№ ')+n}
 function planChair(x,y,r){return `<g transform="translate(${x} ${y}) rotate(${r})"><path class="pc" d="M-7 6V-1a7 7 0 0 1 14 0V6a2 2 0 0 1-2 2H-5a2 2 0 0 1-2-2Z"/><path class="pcb" d="M-8 3V-1a8 8 0 0 1 16 0V3"/></g>`}
 function planSofa(x,y,h,left){const w=20,bx=left?x-w/2:x+w/2-5;return `<rect class="ps" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="5"/><rect class="psb" x="${bx}" y="${y-h/2}" width="5" height="${h}" rx="2.5"/>${[0,1].map(i=>`<rect class="psp" x="${left?x-4:x-9}" y="${y-h/2+4+i*(h/2-2)}" width="13" height="${h/2-6}" rx="4"/>`).join('')}`}
 function planTable(p){const {x,y,k}=p;let seats='',top='';
-  if(k==='booth'){seats=`<path class="ps" d="M112 ${y-39}H52a34 34 0 0 0-34 34v10a34 34 0 0 0 34 34h60v-13H56a24 24 0 0 1-24-24v-4a24 24 0 0 1 24-24h56Z"/><path class="psb2" d="M112 ${y-39}H52a34 34 0 0 0-34 34v10a34 34 0 0 0 34 34h60"/>${[-2,-1,0,1,2].map(i=>`<path class="psl" d="M20 ${y+i*8}h11"/>`).join('')}${planChair(116,y-12,90)}${planChair(116,y+12,90)}`;top=`<ellipse class="pt dk" cx="${x-8}" cy="${y}" rx="20" ry="23"/>`}
+  if(k==='booth'){seats=`<path class="pbw" d="M112 ${y-39}H54a36 39 0 0 0 0 78H112"/><path class="ps" d="M70 ${y-33}H58a34 33 0 0 0 0 66H70V${y+19}H61a20 19 0 0 1 0-38H70Z"/><path class="psb2" d="M70 ${y-33}H58a34 33 0 0 0 0 66H70"/>${[-60,-36,-12,12,36,60].map(d=>{const r=d*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return `<path class="psl" d="M${(59-21*c).toFixed(1)} ${(y+20*s).toFixed(1)}L${(58-31*c).toFixed(1)} ${(y+30*s).toFixed(1)}"/>`}).join('')}${planChair(116,y-12,90)}${planChair(116,y+12,90)}`;top=`<ellipse class="pt dk" cx="${x-8}" cy="${y}" rx="20" ry="23"/>`}
   if(k==='sqL'){seats=planChair(159,y,-90)+planChair(x,y-29,0)+planChair(x,y+29,180);top=`<rect class="pt dk" x="${x-18}" y="${y-18}" width="36" height="36" rx="3"/>`}
   if(k==='sqR'){seats=planChair(x,y-29,0)+planChair(x,y+29,180);top=`<rect class="pt dk" x="${x-18}" y="${y-18}" width="36" height="36" rx="3"/>`}
   if(k==='sofa'){seats=planSofa(x-34,y,88,true)+planSofa(x+34,y,88,false);top=`<rect class="pt ok" x="${x-19}" y="${y-39}" width="38" height="78" rx="3"/>`}
   if(k==='yard'){seats=[-11,11].map(d=>planChair(x-29,y+d,-90)+planChair(x+29,y+d,90)).join('');top=`<rect class="pt ok" x="${x-22}" y="${y-26}" width="44" height="52" rx="14"/>`}
   if(k==='six'){seats=[-24,0,24].map(d=>planChair(x-25,y+d,-90)+planChair(x+25,y+d,90)).join('');top=`<rect class="pt ok" x="${x-17}" y="${y-38}" width="34" height="76" rx="3"/>`}
   const tx=k==='booth'?x-8:x;return `${seats}${top}<text class="pn" x="${tx}" y="${y}" dy=".36em">${p.n}</text>`}
-function planSVG(busy){return `<svg class="psvg" viewBox="0 0 400 750" aria-hidden="true" focusable="false"><defs>
+function planSVG(busy){return `<svg class="psvg" viewBox="0 0 480 716" aria-hidden="true" focusable="false"><defs>
   <pattern id="ptz" width="46" height="46" patternUnits="userSpaceOnUse"><g fill="#cbb892">${[[5,8,1.1],[17,3,.8],[29,11,1.2],[40,6,.7],[11,20,.8],[24,25,1],[37,21,1.1],[4,33,1],[18,38,1.2],[31,36,.7],[42,41,1],[9,43,.7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></pattern>
   <linearGradient id="poak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b27c"/><stop offset="1" stop-color="#b98a54"/></linearGradient>
   <filter id="psh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#000" flood-opacity=".55"/></filter></defs>
   <rect class="pfl" x="6" y="10" width="388" height="446" rx="4"/><rect x="6" y="10" width="388" height="446" fill="url(#ptz)" opacity=".16"/>
-  <rect class="pfl y" x="6" y="474" width="290" height="250" rx="4"/><rect x="6" y="474" width="290" height="250" fill="url(#ptz)" opacity=".22"/>
-  <rect class="pfl y" x="308" y="474" width="86" height="164" rx="4"/><rect x="308" y="474" width="86" height="164" fill="url(#ptz)" opacity=".22"/>
+  <rect class="pfl y" x="6" y="474" width="388" height="230" rx="4"/><rect x="6" y="474" width="388" height="230" fill="url(#ptz)" opacity=".22"/>
+  <rect class="pfl y" x="402" y="474" width="72" height="164" rx="4"/><rect x="402" y="474" width="72" height="164" fill="url(#ptz)" opacity=".22"/>
   <path class="pw" d="M176 456H6V10H394M240 456H394"/><path class="pwin" d="M394 10V456"/>${[84,158,232,306,380].map(y=>`<path class="pwt" d="M389 ${y}h10"/>`).join('')}
-  <path class="pdoor" d="M176 456H240"/><path class="pw th" d="M6 474V724H296V474M176 474H6M240 474H296M308 474H394V638H308Z"/>
+  <path class="pdoor" d="M176 456H240"/><path class="pw th" d="M6 474V704H394V474M176 474H6M240 474H394M402 474H474V638H402Z"/>
   <rect class="pbar" x="40" y="24" width="136" height="26" rx="4"/><text class="pl b" x="108" y="37" dy=".36em">${t('plBar')}</text>
   <path class="ppar" d="M212 66V432"/>${[66,188,310,432].map(y=>`<path class="pfin" d="M166 ${y}H258"/>`).join('')}${[[168],[256],[344],[432]].map(([y])=>`<path class="pfin" d="M10 ${y}H112"/>`).join('')}
-  <text class="pl" x="92" y="112">${t('plHall')}</text><text class="pl" x="100" y="604" dy=".36em">${t('plYard')}</text>
+  <text class="pl" x="92" y="112">${t('plHall')}</text><text class="pl" x="128" y="589" dy=".36em">${t('plYard')}</text>
   ${PLAN.map(p=>`<g class="ptb${busy.has(p.n)?' busy':''}${view.bkSel===p.n?' on':''}" filter="url(#psh)">${planTable(p)}</g>`).join('')}</svg>`}
 function bkTablesHTML(){const st=view.bkT||{};const busy=new Set(st.busy||[]);const s=PLANM[view.bkSel];const g=+(($('#bk-g')||{}).value||2);
-  return `<div class="plan">${planSVG(busy)}${PLAN.map(p=>{const b=busy.has(p.n),on=view.bkSel===p.n,[x,y,w,h]=p.hit;return `<button type="button" class="phit" style="left:${x/4}%;top:${y/7.5}%;width:${w/4}%;height:${h/7.5}%" data-a="bktbl" data-n="${p.n}" ${b?'disabled':''} aria-pressed="${on}" aria-label="${t('bkTable')} ${tblName(p.n)}, ${t('plUpTo').replace('#',p.s)}${b?', '+t('plBusy'):''}"></button>`}).join('')}</div>
+  return `<div class="plan">${planSVG(busy)}${PLAN.map(p=>{const b=busy.has(p.n),on=view.bkSel===p.n,[x,y,w,h]=p.hit;return `<button type="button" class="phit" style="left:${x/4.8}%;top:${y/7.16}%;width:${w/4.8}%;height:${h/7.16}%" data-a="bktbl" data-n="${p.n}" ${b?'disabled':''} aria-pressed="${on}" aria-label="${t('bkTable')} ${tblName(p.n)}, ${t('plUpTo').replace('#',p.s)}${b?', '+t('plBusy'):''}"></button>`}).join('')}</div>
   <div class="pleg" aria-hidden="true"><span><i class="f"></i>${t('plFree')}</span><span><i class="s"></i>${t('plSel')}</span><span><i class="z"></i>${t('plBusy')}</span></div>
   <p class="bkth" role="status">${s?`<b class="psel">${t('bkTable')} ${tblName(s.n)} · ${t(s.n>=13?'plYard':'plHall')} · ${t('plUpTo').replace('#',s.s)}</b>${g>s.s?`<span class="pwarn">${t('plSmall')}</span>`:''}`:st.loading?t('bkTblLoad'):t('plHint')}</p>`}
 function bkTablesRefresh(){const box=$('#bktbl');if(box){const f=box.contains(document.activeElement)?document.activeElement.dataset.n:null;box.innerHTML=bkTablesHTML();if(f){const e=box.querySelector(`[data-n="${f}"]`);if(e&&!e.disabled)e.focus({preventScroll:true})}}const h=$('#bk-tbl');if(h)h.value=view.bkSel||''}
