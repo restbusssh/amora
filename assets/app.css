@@ -1115,3 +1115,4 @@ html{background:#0E0D0B}
 #bktbl .bkth{text-align:center;font-size:13.5px;min-height:1.5em}.psel{color:var(--gold2);font-weight:600}.pwarn{display:block;color:var(--warn);margin-top:3px}
 .pbw{fill:none;stroke:#0d0c0a;stroke-width:5;stroke-linecap:round}
 @media(max-width:520px){#bktbl{padding:10px 4px}}
+.pxx{stroke:var(--bad);stroke-width:4;stroke-linecap:round}.pls{fill:var(--warn);font-size:16px;font-weight:600;text-anchor:middle}
